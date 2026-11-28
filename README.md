@@ -26,7 +26,7 @@ This is not a plugin and cannot be published to the Paseo plugin marketplace. Th
 
 ## Requirements
 
-- Windows (tested). Paseo **0.17.4** — the DOM anchors are version-specific.
+- Windows (tested). Paseo **0.17.4–0.18.1** — verified on 0.17.4, 0.17.5 and 0.18.1; the DOM anchors are version-specific.
 - Paseo installed in the default per-user location (`%LOCALAPPDATA%\Programs\Paseo`).
 
 ## Install
@@ -52,6 +52,16 @@ Then press `Ctrl+Shift+R`.
 ## After a Paseo update
 
 Updates replace `resources/app-dist`, so the patch disappears. Run `reapply.cmd` again and press `Ctrl+Shift+R`. The script is idempotent and refreshes its backup when it detects a clean `index.html`.
+
+### Auto-repair (optional)
+
+```powershell
+.\install-autorepair.ps1
+```
+
+Installs a scheduled task (`Paseo Tabs Drawer Auto Repair`) that re-applies the patch at logon and every 5 minutes if `app-dist` was replaced. It exits immediately when the patch is already in place. Remove it with `.\uninstall-autorepair.ps1`.
+
+Note: the task restores the files, not the already-loaded window — press `Ctrl+Shift+R` (or restart Paseo) once after an update.
 
 ## How it works
 

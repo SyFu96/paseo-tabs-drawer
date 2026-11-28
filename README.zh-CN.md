@@ -26,7 +26,7 @@ Paseo 插件 API 没有标签条的贡献点（`addSidebarView`、`addWorkspaceP
 
 ## 要求
 
-- Windows（已验证），Paseo **0.17.4**；DOM 锚点与版本相关。
+- Windows（已验证），Paseo **0.17.4–0.18.1**（0.17.4 / 0.17.5 / 0.18.1 实测）；DOM 锚点与版本相关。
 - Paseo 装在默认位置（`%LOCALAPPDATA%\Programs\Paseo`）。
 
 ## 安装
@@ -52,6 +52,16 @@ Paseo 插件 API 没有标签条的贡献点（`addSidebarView`、`addWorkspaceP
 ## Paseo 升级之后
 
 升级会替换 `resources/app-dist`，补丁消失。重新运行 `reapply.cmd`，再按 `Ctrl+Shift+R`。脚本是幂等的，检测到干净的 `index.html` 时会先刷新备份。
+
+### 自动修复（可选）
+
+```powershell
+.\install-autorepair.ps1
+```
+
+安装一个计划任务（`Paseo Tabs Drawer Auto Repair`）：登录时 + 每 5 分钟检查一次，发现 `app-dist` 被替换就自动重打；已经打过则立即退出。移除用 `.\uninstall-autorepair.ps1`。
+
+注意：任务只恢复文件，不会重载已经打开的窗口——升级后仍需按一次 `Ctrl+Shift+R`（或重启 Paseo）。
 
 ## 实现
 

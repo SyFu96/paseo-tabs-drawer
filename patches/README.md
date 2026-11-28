@@ -8,7 +8,7 @@ Paseo 桌面端 UI 补丁：把主聊天区的 workspace 标签条折叠成
 
 点 `N ▾` 弹出列表，显示每个 tab 的图标、标题和状态（运行中 / 已完成 / 需要输入 / 失败 / 待查看 / 空置）。
 
-**这不是 Paseo 插件。** 插件 API 没有标签条的扩展点，所以只能改已安装应用的页面。当前只在 **Windows + Paseo 0.17.4** 上验证过。
+**这不是 Paseo 插件。** 插件 API 没有标签条的扩展点，所以只能改已安装应用的页面。当前在 **Windows + Paseo 0.17.4 / 0.17.5 / 0.18.1** 上验证过。
 
 ## 给别人用
 
@@ -41,6 +41,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
 
 脚本是幂等的：已注入时不会重复注入；升级后 `index.html` 是干净的新版本，会先用它刷新备份再注入，不会拿旧备份覆盖。
 
+### 自动修复
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-autorepair.ps1
+```
+
+安装计划任务 `Paseo Tabs Drawer Auto Repair`：登录时 + 每 5 分钟静默检查，发现被覆盖就自动重打；已打好则立即退出。移除：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-autorepair.ps1
+```
+
+任务只恢复文件，不会重载已打开的窗口；升级后仍需按一次 `Ctrl+Shift+R`。
+
 ## 卸载
 
 ```powershell
@@ -55,9 +69,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\revert.ps1
 | --- | --- |
 | `agent-drawer-tabs/patch.js` | 注入脚本：标记主区标签行、放 `N ▾` 按钮和列表、转发点击 |
 | `agent-drawer-tabs/patch.css` | 隐藏非当前 chip、当前 chip 自适应宽度、抽屉样式 |
-| `apply.ps1` | 安装 / 重新应用（自动探测 Paseo 路径，带版本提示） |
+| `apply.ps1` | 安装 / 重新应用（自动探测 Paseo 路径，带版本提示，支持 `-Quiet`） |
 | `revert.ps1` | 还原 |
 | `reapply.cmd` | 双击运行 `apply.ps1` |
+| `install-autorepair.ps1` | 安装自动修复计划任务 |
+| `uninstall-autorepair.ps1` | 移除自动修复任务 |
 | `package.ps1` | 生成可分发的 zip（输出到 `..\dist`） |
 | `capture-window.ps1` | 截取 Paseo 窗口，排查用 |
 | `VERSION` / `LICENSE` | 版本号 / MIT |
