@@ -59,7 +59,7 @@ Updates replace `resources/app-dist`, so the patch disappears. Run `reapply.cmd`
 .\install-autorepair.ps1
 ```
 
-Installs a scheduled task (`Paseo Tabs Drawer Auto Repair`) that re-applies the patch at logon and every 5 minutes if `app-dist` was replaced. It exits immediately when the patch is already in place. Remove it with `.\uninstall-autorepair.ps1`.
+Installs a scheduled task (`Paseo Tabs Drawer Auto Repair`) that re-applies the patch every 5 minutes, including shortly after logon, if `app-dist` was replaced. It exits immediately when the patch is already in place. Remove it with `.\uninstall-autorepair.ps1`.
 
 Note: the task restores the files, not the already-loaded window — press `Ctrl+Shift+R` (or restart Paseo) once after an update.
 

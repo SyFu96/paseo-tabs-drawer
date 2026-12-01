@@ -47,7 +47,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-autorepair.ps1
 ```
 
-安装计划任务 `Paseo Tabs Drawer Auto Repair`：登录时 + 每 5 分钟静默检查，发现被覆盖就自动重打；已打好则立即退出。移除：
+安装计划任务 `Paseo Tabs Drawer Auto Repair`：每 5 分钟静默检查（登录后也会在 5 分钟内自动补上），发现被覆盖就自动重打；已打好则立即退出。移除：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-autorepair.ps1
