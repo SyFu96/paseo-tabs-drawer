@@ -53,7 +53,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install-autorepair.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-autorepair.ps1
 ```
 
-任务只恢复文件，不会重载已打开的窗口；升级后仍需按一次 `Ctrl+Shift+R`。
+修复后会自动重载窗口：Paseo 不在前台，或在前台但空闲 60 秒时发 Ctrl+R，再切回原窗口；正在输入则跳过，等下一次检查。手动 `Ctrl+Shift+R` 始终可用。
 
 ## 卸载
 

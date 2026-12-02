@@ -61,7 +61,7 @@ Paseo 插件 API 没有标签条的贡献点（`addSidebarView`、`addWorkspaceP
 
 安装一个计划任务（`Paseo Tabs Drawer Auto Repair`）：每 5 分钟检查一次（登录后也会在 5 分钟内自动补上），发现 `app-dist` 被替换就自动重打；已经打过则立即退出。移除用 `.\uninstall-autorepair.ps1`。
 
-注意：任务只恢复文件，不会重载已经打开的窗口——升级后仍需按一次 `Ctrl+Shift+R`（或重启 Paseo）。
+修复后还会自动重载窗口：Paseo **不在前台**，或在前台但**空闲 60 秒**时发 Ctrl+R，然后把原前台窗口切回去；正在输入时跳过，等下一次检查。手动 `Ctrl+Shift+R` 始终可用。
 
 ## 实现
 

@@ -12,7 +12,7 @@ if (-not (Test-Path $apply)) { throw "找不到 apply.ps1" }
 # 只注册一个重复触发器。实测把 AtLogOn 和重复触发器一起注册时，
 # Task Scheduler 会把间隔改写成 1 小时；单一重复触发器稳定为 PT5M。
 $action = New-ScheduledTaskAction -Execute "powershell.exe" `
-    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$apply`" -Quiet"
+    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$apply`" -Quiet -AutoReload"
 $repeat = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1)) `
     -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `

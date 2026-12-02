@@ -1,6 +1,7 @@
 ﻿param(
     [string]$AppDist = "",
-    [switch]$Quiet
+    [switch]$Quiet,
+    [switch]$AutoReload
 )
 
 $ErrorActionPreference = "Stop"
@@ -32,10 +33,21 @@ if (-not $AppDist -or -not (Test-Path (Join-Path $AppDist "index.html"))) {
 $index = Join-Path $AppDist "index.html"
 $backup = "$index.agent-drawer.bak"
 $target = Join-Path $AppDist "agent-drawer-tabs"
+$pending = Join-Path $target ".pending-reload"
 $html = [IO.File]::ReadAllText($index)
 
-# 自动修复模式：已经注入且资源还在，直接退出（几乎零成本）
-if ($Quiet -and (Test-Path $target) -and ($html -match [regex]::Escape($marker))) { exit 0 }
+function Invoke-Reload {
+    $reload = Join-Path $PSScriptRoot "reload-paseo.ps1"
+    if (-not (Test-Path $reload)) { return }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $reload -Quiet -MarkerPath $pending
+    if ($LASTEXITCODE -eq 0) { Remove-Item $pending -Force -ErrorAction SilentlyContinue }
+}
+
+# 已经注入：若存在待重载标记（上次修复时窗口没重载），再试一次
+if ($Quiet -and (Test-Path $target) -and ($html -match [regex]::Escape($marker))) {
+    if ($AutoReload -and (Test-Path $pending)) { Invoke-Reload }
+    exit 0
+}
 
 # 版本提示：不阻止安装
 if (-not $Quiet) {
@@ -44,7 +56,7 @@ if (-not $Quiet) {
     if (Test-Path $exe) {
         $ver = (Get-Item $exe).VersionInfo.ProductVersion
         if ($ver -and ($ver -notmatch '^0\.(17|18)\.')) {
-            Write-Warning "此补丁在 Paseo 0.17.4–0.18.1 上验证过，当前为 $ver；若界面没变化，说明 DOM 结构变了。"
+            Write-Warning "此补丁在 Paseo 0.17.4–0.18.2 上验证过，当前为 $ver；若界面没变化，说明 DOM 结构变了。"
         }
     }
 }
@@ -72,6 +84,11 @@ if ($html -notmatch [regex]::Escape($marker)) {
     Say "已注入：$index"
 } else {
     Say "index.html 已注入过，保留现有备份"
+}
+
+if ($AutoReload) {
+    New-Item -ItemType File -Path $pending -Force | Out-Null
+    Invoke-Reload
 }
 
 Say "完成（目标：$AppDist）。回到 Paseo 按 Ctrl+Shift+R，或重启应用。"
