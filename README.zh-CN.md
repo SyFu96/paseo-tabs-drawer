@@ -26,7 +26,7 @@ Paseo 插件 API 没有标签条的贡献点（`addSidebarView`、`addWorkspaceP
 
 ## 要求
 
-- Windows（已验证），Paseo **0.17.4–0.18.1**（0.17.4 / 0.17.5 / 0.18.1 实测）；DOM 锚点与版本相关。
+- Windows（已验证），Paseo **0.17.4–0.19.1**（0.17.4 / 0.17.5 / 0.18.1 / 0.18.2 / 0.19.1 实测）；DOM 锚点与版本相关。
 - Paseo 装在默认位置（`%LOCALAPPDATA%\Programs\Paseo`）。
 
 ## 安装

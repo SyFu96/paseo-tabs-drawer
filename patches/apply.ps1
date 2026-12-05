@@ -55,8 +55,8 @@ if (-not $Quiet) {
     $exe = Join-Path $installRoot "Paseo.exe"
     if (Test-Path $exe) {
         $ver = (Get-Item $exe).VersionInfo.ProductVersion
-        if ($ver -and ($ver -notmatch '^0\.(17|18)\.')) {
-            Write-Warning "此补丁在 Paseo 0.17.4–0.18.2 上验证过，当前为 $ver；若界面没变化，说明 DOM 结构变了。"
+        if ($ver -and ($ver -notmatch '^0\.(17|18|19)\.')) {
+            Write-Warning "此补丁在 Paseo 0.17.4–0.19.1 上验证过，当前为 $ver；若界面没变化，说明 DOM 结构变了。"
         }
     }
 }

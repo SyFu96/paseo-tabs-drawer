@@ -26,7 +26,7 @@ This is not a plugin and cannot be published to the Paseo plugin marketplace. Th
 
 ## Requirements
 
-- Windows (tested). Paseo **0.17.4–0.18.1** — verified on 0.17.4, 0.17.5 and 0.18.1; the DOM anchors are version-specific.
+- Windows (tested). Paseo **0.17.4–0.19.1** — verified on 0.17.4, 0.17.5, 0.18.1, 0.18.2 and 0.19.1; the DOM anchors are version-specific.
 - Paseo installed in the default per-user location (`%LOCALAPPDATA%\Programs\Paseo`).
 
 ## Install
